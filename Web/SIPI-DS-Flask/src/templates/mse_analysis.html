@@ -1,0 +1,53 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">MSE Analysis</h1>
+
+<div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+
+<form method="POST" action="/mse-analysis">
+
+<div style="display:flex;gap:30px;align-items:center;">
+
+<div>
+<label>Select Original Image</label><br>
+<select name="image1" style="width:300px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>Select Comparison Image</label><br>
+<select name="image2" style="width:300px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>&nbsp;</label><br>
+<button type="submit" style="padding:10px 25px;background:#0b5ed7;color:white;border:none;border-radius:5px;">Calculate MSE</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+<div style="background:white;padding:20px;border-radius:8px;">
+
+<h3>Mean Square Error</h3>
+
+<div style="font-size:22px;font-weight:600;color:#0b5ed7;">
+{{ mse }}
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">Cropping Attack Analysis</h1>
+
+<div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+
+<form method="POST" action="/cropping-attack-analysis">
+
+<div style="display:flex;gap:30px;align-items:center;">
+
+<div>
+<label>Select Image</label><br>
+<select name="image_name" style="width:300px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>Crop Percentage</label><br>
+<input type="number" name="crop_percent" value="20" style="width:120px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+</div>
+
+<div>
+<label>&nbsp;</label><br>
+<button type="submit" style="padding:10px 25px;background:#fd7e14;color:white;border:none;border-radius:5px;">Apply Crop Attack</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+<div style="display:flex;gap:30px;">
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+<h3>Original Image</h3>
+{% if original %}
+<img src="/preview/{{ original }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+</div>
+
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+<h3>Cropped Image</h3>
+{% if cropped %}
+<img src="/static/cropped/{{ cropped }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+</div>
+
+</div>
+
+{% endblock %}

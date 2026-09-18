@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="http://scientias.in/odm6v/SIPI-DS/login.css">
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="login-container">
+
+<div class="logo-area">
+<img src="http://scientias.in/odm6v/SIPI-DS/logo.png" class="logo">
+</div>
+
+<div class="login-title">
+Image Encryption Analytics
+</div>
+
+<form method="POST" action="/login">
+
+<div class="input-group">
+<input type="text" name="loginid" value="{{ loginid }}" placeholder="Login ID" required>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" value="{{ password }}" placeholder="Password" required>
+</div>
+
+<div class="login-button">
+<button type="submit">Login</button>
+</div>
+
+<div class="error">
+{{ error }}
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

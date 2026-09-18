@@ -1,0 +1,64 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">Image Encryption</h1>
+
+<div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+
+<form method="POST" action="/image-encryption" enctype="multipart/form-data">
+
+<div style="display:flex;gap:30px;align-items:center;">
+
+<div>
+<label>Select Dataset Image</label><br>
+<select name="image_name" style="width:300px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>Or Upload Image</label><br>
+<input type="file" name="image_file" style="padding:8px;">
+</div>
+
+<div>
+<label>&nbsp;</label><br>
+<button type="submit" style="padding:10px 25px;background:#0b5ed7;color:white;border:none;border-radius:5px;">Encrypt Image</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+<div style="display:flex;gap:30px;margin-top:30px;">
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+
+<h3>Original Image</h3>
+
+{% if original %}
+<img src="/preview/{{ original }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+
+</div>
+
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+
+<h3>Encrypted Image</h3>
+
+{% if encrypted %}
+<img src="/static/{{ encrypted }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

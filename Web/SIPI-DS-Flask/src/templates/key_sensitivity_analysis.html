@@ -1,0 +1,63 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">Key Sensitivity Analysis</h1>
+
+<div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+
+<form method="POST" action="/key-sensitivity-analysis">
+
+<div style="display:flex;gap:30px;align-items:center;">
+
+<div>
+<label>Select Image</label><br>
+<select name="image_name" style="width:300px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>Key 1</label><br>
+<input type="number" name="key1" value="100" style="width:120px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+</div>
+
+<div>
+<label>Key 2</label><br>
+<input type="number" name="key2" value="101" style="width:120px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+</div>
+
+<div>
+<label>&nbsp;</label><br>
+<button type="submit" style="padding:10px 25px;background:#6f42c1;color:white;border:none;border-radius:5px;">Analyze Sensitivity</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+<div style="display:flex;gap:30px;">
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+<h3>Encrypted with Key 1</h3>
+{% if img1 %}
+<img src="/static/keytest/{{ img1 }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+</div>
+
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+<h3>Encrypted with Key 2</h3>
+{% if img2 %}
+<img src="/static/keytest/{{ img2 }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+</div>
+
+</div>
+
+{% endblock %}

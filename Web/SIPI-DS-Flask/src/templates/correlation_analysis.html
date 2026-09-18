@@ -1,0 +1,55 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">Correlation Analysis</h1>
+
+<div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+
+<form method="POST" action="/correlation-analysis">
+
+<div style="display:flex;gap:30px;align-items:center;">
+
+<div>
+<label>Select Image</label><br>
+<select name="image_name" style="width:300px;padding:8px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>&nbsp;</label><br>
+<button type="submit" style="padding:10px 25px;background:#0b5ed7;color:white;border:none;border-radius:5px;">Analyze</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+<div style="background:white;padding:20px;border-radius:8px;">
+
+<h3>Correlation Values</h3>
+
+<table style="width:400px;border-collapse:collapse;">
+
+<tr>
+<th>Horizontal</th>
+<th>Vertical</th>
+<th>Diagonal</th>
+</tr>
+
+<tr>
+<td>{{ h }}</td>
+<td>{{ v }}</td>
+<td>{{ d }}</td>
+</tr>
+
+</table>
+
+</div>
+
+{% endblock %}

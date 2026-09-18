@@ -1,0 +1,61 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">Pixel Distribution Analysis</h1>
+
+<div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+
+<form method="POST" action="/pixel-distribution-analysis">
+
+<div style="display:flex;gap:30px;align-items:center;">
+
+<div>
+<label>Select Image</label><br>
+<select name="image_name" style="width:320px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>&nbsp;</label><br>
+<button type="submit" style="padding:10px 25px;background:#0b5ed7;color:white;border:none;border-radius:5px;">Analyze Pixels</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+
+<div style="display:flex;gap:30px;margin-top:30px;">
+
+<div style="background:white;padding:20px;border-radius:8px;width:40%;">
+
+<h3>Selected Image</h3>
+
+{% if image %}
+<img src="/preview/{{ image }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+
+</div>
+
+
+
+<div style="background:white;padding:20px;border-radius:8px;width:55%;">
+
+<h3>Pixel Distribution</h3>
+
+{% if graph %}
+<img src="/static/pixelgraphs/{{ graph }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

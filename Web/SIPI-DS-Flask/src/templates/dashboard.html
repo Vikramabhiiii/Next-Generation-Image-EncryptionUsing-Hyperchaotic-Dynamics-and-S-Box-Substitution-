@@ -1,0 +1,31 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1>Encryption Analytics Dashboard</h1>
+
+<div style="display:flex;gap:20px;margin-top:20px;">
+
+<div style="background:white;padding:20px;width:220px;border-radius:8px;">
+<h3>Total Images</h3>
+<h2>{{ total_images }}</h2>
+</div>
+
+<div style="background:white;padding:20px;width:220px;border-radius:8px;">
+<h3>Encrypted Images</h3>
+<h2>{{ encrypted_images }}</h2>
+</div>
+
+<div style="background:white;padding:20px;width:220px;border-radius:8px;">
+<h3>Entropy Avg</h3>
+<h2>{{ entropy }}</h2>
+</div>
+
+<div style="background:white;padding:20px;width:220px;border-radius:8px;">
+<h3>NPCR Avg</h3>
+<h2>{{ npcr }}</h2>
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1 style="margin-bottom:20px;">Noise Attack Analysis</h1>
+
+<div style="background:white;padding:20px;border-radius:8px;margin-bottom:20px;">
+
+<form method="POST" action="/noise-attack-analysis">
+
+<div style="display:flex;gap:30px;align-items:center;">
+
+<div>
+<label>Select Image</label><br>
+<select name="image_name" style="width:300px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+<label>Noise Level</label><br>
+<input type="number" name="noise_level" step="0.01" value="0.01" style="width:120px;padding:8px;border:1px solid #ccc;border-radius:5px;">
+</div>
+
+<div>
+<label>&nbsp;</label><br>
+<button type="submit" style="padding:10px 25px;background:#dc3545;color:white;border:none;border-radius:5px;">Apply Noise Attack</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+<div style="display:flex;gap:30px;">
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+<h3>Original Image</h3>
+{% if original %}
+<img src="/preview/{{ original }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+</div>
+
+
+<div style="background:white;padding:20px;border-radius:8px;width:45%;">
+<h3>Noisy Image</h3>
+{% if noisy %}
+<img src="/static/noise/{{ noisy }}" style="width:100%;border-radius:6px;border:1px solid #ccc;">
+{% endif %}
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+<h1>Entropy Analysis</h1>
+
+<form method="POST" action="/entropy-analysis">
+
+<select name="image_name">
+{% for img in images %}
+<option value="{{ img }}">{{ img }}</option>
+{% endfor %}
+</select>
+
+<button type="submit">Calculate Entropy</button>
+
+</form>
+
+<h3>Entropy: {{ entropy }}</h3>
+
+{% endblock %}
